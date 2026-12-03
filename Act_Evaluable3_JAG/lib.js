@@ -27,22 +27,18 @@ function vaciar_tabla(){
     cuerpo_tabla.textContent = "";
 }
 
-function filtrar_atletas(atletas){
-    let atletaC = window.prompt("Introduce la Categoría: ");
+function filtrar_atletas(atletas) {
+    let atletaC = window.prompt("Introduce la Categoría: ").toUpperCase();
 
-    if(atletas){
-        atletas.forEach(atleta => {})
-        console.log("HOLA");
-        
-        atletaC.toUpperCase();
-
-        let atletas_cate = atletas.filter(atletaC => atletas.categoria.toUpperCase());
-        imprimir_tabla(atletas_cate);
-
-    } else{
-        console.log("no existe la cate.");
+    console.log(atletaC);
+    if (atletas && atletaC) {
+        let atletas_cate = atletas.filter(atleta => atleta.categoria.toUpperCase() === atletaC);
+        if (atletas_cate.length > 0) {
+            imprimir_tabla(atletas_cate);
+        } else {
+            console.log("No existe la categoría.");
+        }
     }
-
 }
 
 function mostrar_atletas(atletas){
