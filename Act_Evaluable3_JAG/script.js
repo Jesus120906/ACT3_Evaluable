@@ -9,4 +9,4 @@ atletas.set("edad", 1);
 atletas.set("mejor_marca", 1);
 
 ini_datos();
-imprimir_tabla(Atleta);
+imprimir_tabla(atletas);
